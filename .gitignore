@@ -1,0 +1,26 @@
+# İndirilen veri setleri ve önbellek
+data
+data/
+cache/
+
+# Web arayüzünün üretilen dosyaları (python scripts/build_demo.py)
+demo/docs.json
+demo/test.json
+demo/model.json
+demo/comp.b64.txt
+
+# Deneylerin ara kayıtları
+results/**/state.pkl
+results/**/log.txt
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# İşletim sistemi
+.DS_Store

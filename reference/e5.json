@@ -1,0 +1,65 @@
+{
+ "encoder": "st:intfloat/multilingual-e5-base",
+ "datasets": {
+  "tquad-s": "tquad-s: 9222 belge, train=5780 soru, val=928 soru, test=1619 soru",
+  "xquad-r": "xquad-r: 1166 belge, test=1184 soru"
+ },
+ "metrics": {
+  "tquad-s/test|bm25": {
+   "MRR@10": 54.828,
+   "R@10": 75.788
+  },
+  "tquad-s/test|dense_cos": {
+   "MRR@10": 52.668,
+   "R@10": 77.393
+  },
+  "tquad-s/test|dense_phase": {
+   "MRR@10": 52.658,
+   "R@10": 77.517
+  },
+  "tquad-s/test|hyb_cos": {
+   "MRR@10": 58.639,
+   "R@10": 81.408
+  },
+  "tquad-s/test|hyb_phase": {
+   "MRR@10": 58.658,
+   "R@10": 81.573
+  },
+  "tquad-s/test|hyb_wcos": {
+   "MRR@10": 58.937,
+   "R@10": 81.429
+  },
+  "tquad-s/test|hyb_qphase": {
+   "MRR@10": 58.835,
+   "R@10": 81.717
+  },
+  "xquad-r/test|bm25": {
+   "MRR@10": 78.438,
+   "R@10": 91.385
+  },
+  "xquad-r/test|dense_cos": {
+   "MRR@10": 82.124,
+   "R@10": 95.608
+  },
+  "xquad-r/test|dense_phase": {
+   "MRR@10": 82.086,
+   "R@10": 95.693
+  },
+  "xquad-r/test|hyb_cos": {
+   "MRR@10": 83.89,
+   "R@10": 95.777
+  },
+  "xquad-r/test|hyb_phase": {
+   "MRR@10": 84.032,
+   "R@10": 95.861
+  },
+  "xquad-r/test|hyb_wcos": {
+   "MRR@10": 83.848,
+   "R@10": 95.861
+  },
+  "xquad-r/test|hyb_qphase": {
+   "MRR@10": 84.04,
+   "R@10": 95.946
+  }
+ }
+}

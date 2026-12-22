@@ -1,0 +1,21 @@
+target,metric,a,b,description,delta,ci_low,ci_high,p,p_holm
+tquad-s+baslik/test,MRR@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",29.188,27.203,31.244,0.00010,0.00050
+tquad-s+baslik/test,MRR@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.000,0.000,0.000,1.00000,1.00000
+tquad-s+baslik/test,MRR@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",0.000,0.000,0.000,1.00000,1.00000
+tquad-s+baslik/test,MRR@10,dense_phase,dense_cos,"Tek başına K − cos",-0.032,-0.332,0.266,0.84142,1.00000
+tquad-s+baslik/test,MRR@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",0.168,-0.092,0.437,0.21088,0.84352
+tquad-s+baslik/test,R@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",22.730,20.568,24.892,0.00010,0.00050
+tquad-s+baslik/test,R@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.000,0.000,0.000,1.00000,1.00000
+tquad-s+baslik/test,R@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",0.000,0.000,0.000,1.00000,1.00000
+tquad-s+baslik/test,R@10,dense_phase,dense_cos,"Tek başına K − cos",-0.597,-1.071,-0.144,0.01340,0.05359
+tquad-s+baslik/test,R@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",0.247,-0.185,0.679,0.43016,1.00000
+xquad-r+baslik/test,MRR@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",41.537,39.072,43.991,0.00010,0.00050
+xquad-r+baslik/test,MRR@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.000,0.000,0.000,1.00000,1.00000
+xquad-r+baslik/test,MRR@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",0.000,0.000,0.000,1.00000,1.00000
+xquad-r+baslik/test,MRR@10,dense_phase,dense_cos,"Tek başına K − cos",-0.233,-0.600,0.135,0.22588,0.90351
+xquad-r+baslik/test,MRR@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",-0.017,-0.259,0.220,0.89791,1.00000
+xquad-r+baslik/test,R@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",30.659,27.872,33.446,0.00010,0.00050
+xquad-r+baslik/test,R@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.000,0.000,0.000,1.00000,1.00000
+xquad-r+baslik/test,R@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",0.000,0.000,0.000,1.00000,1.00000
+xquad-r+baslik/test,R@10,dense_phase,dense_cos,"Tek başına K − cos",-0.591,-1.126,-0.084,0.02740,0.10959
+xquad-r+baslik/test,R@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",0.422,0.000,0.929,0.12189,0.36566

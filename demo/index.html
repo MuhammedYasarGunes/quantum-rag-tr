@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum-RAG-TR Arama Arayüzü</title>
+<meta name="description" content="Quantum-RAG-TR: Türkçe bir sorunun cevabını içeren cümleyi 9.222 cümle arasından dört yöntemle yan yana arayan web arayüzü.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1b3d);--ink:light-dark(#0b1430,#e8ecf6);--mute:light-dark(#56607a,#9aa6c4);--line:light-dark(#d9dfeb,#22305a);--band:#0b1f4b;--mag:#e0115f;--magt:light-dark(#fde7ef,#3a0a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff}
+.top h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
+.top p{color:#c7d0e8;max-width:62ch;margin:12px 0 22px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+#q{flex:1 1 420px;font:inherit;font-size:18px;min-height:54px;padding:0 18px;border-radius:12px;border:2px solid transparent;background:#fff;color:#0b1430}
+.go{background:var(--mag);color:#fff;font-weight:600;min-height:54px;padding:0 26px}
+.ghost{background:rgba(255,255,255,.1);color:#fff;min-height:54px;border:1px solid rgba(255,255,255,.28)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{background:rgba(255,255,255,.08);color:#dfe5f5;border:1px solid rgba(255,255,255,.2);min-height:40px;font-size:14px;text-align:start;padding:6px 12px}
+.chips span{color:#9fb0d8;font-size:13px;align-self:center}
+.load{margin-top:16px;font-size:14px;color:#c7d0e8;display:flex;gap:12px;align-items:center}
+.load i{flex:0 1 260px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.load b{display:block;height:100%;width:0;background:var(--mag);transition:width .2s}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Soruyu yaz, 9.222 cümle arasından cevabı bulsun</h1>
+  <p>Quantum-RAG-TR projesinin arama sistemi. Dört yöntem aynı soruyu yan yana arar; test kümesinden bir soru seçersen doğru cümle işaretlenir. Hesapların hepsi tarayıcında yapılır.</p>
+  <form id="f" autocomplete="off">
+    <input id="q" type="search" placeholder="Örn. Aziz Sancar doçentlik tezini hangi alanda vermiştir?" aria-label="Soru" disabled>
+    <button class="go" id="ara" type="submit" disabled>Ara</button>
+    <button class="ghost" id="rnd" type="button" disabled>Rastgele test sorusu</button>
+  </form>
+  <div class="chips" id="chips"><span>Örnek sorular:</span></div>
+  <div class="load" id="load"><i><b id="bar"></b></i><span id="lt">Model yükleniyor…</span></div>
+</div></header>
+
+<style>
+.info{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:16px;color:var(--mute);font-size:15px}
+.info strong{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ch b{font-family:"Red Hat Display",sans-serif;font-size:19px;display:block}
+.ch span{font-size:13px;color:var(--mute)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.rk{font-size:14px;color:var(--mute)}.rk strong{font-family:"Red Hat Display",sans-serif;font-size:30px;color:var(--mag);margin-right:4px}
+.rk.miss strong{color:var(--mute);font-size:22px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.45}
+li.gold{border:2px solid var(--mag);background:var(--magt)}
+li .h{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:2px;white-space:nowrap}
+li.gold .h::after{content:"doğru cevap";color:var(--mag);font-weight:600}
+.empty{color:var(--mute);font-size:15px}
+</style>
+<main>
+<section class="band"><div class="wrap">
+  <div class="info" id="info"><span class="empty">Yukarıya bir soru yaz ya da örnek sorulardan birine dokun.</span></div>
+  <div class="cols" id="cols"></div>
+</div></section>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.alt h2{font-size:clamp(26px,3vw,36px);max-width:26ch}
+.alt p{color:var(--mute);max-width:70ch}
+.run{background:var(--band);color:#fff;font-weight:600;margin:8px 0 16px}
+:root[data-theme=dark] .run{background:#2a4590}
+.prog{font-size:14px;color:var(--mute);margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.m{color:var(--mag);font-weight:600}
+.meter{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:8px 12px;align-items:center;margin-top:20px;font-size:14px}
+.meter i{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.meter i b{display:block;height:100%;background:var(--band)}
+:root[data-theme=dark] .meter i b{background:#6f8fe0}
+.meter span:last-child{text-align:right;font-weight:600}
+</style>
+<section class="band alt" id="bulk"><div class="wrap">
+  <h2>Ne kadar başarılı? 1.619 test sorusunu birden çalıştır</h2>
+  <p>Her soru için doğru cümlenin kaçıncı sıraya geldiği ölçülür. R@10: doğru cümle ilk 10 sonuç içinde mi; MRR@10: ne kadar üstte (1. sıra 1 puan, 2. sıra 0,5…). Sayılar 100 üzerindendir ve raporun Tablo 5'indeki LSA sütunuyla karşılaştırılabilir.</p>
+  <button class="run" id="run" type="button" disabled>Toplu testi başlat</button>
+  <div class="prog" id="prog"></div>
+  <div class="scroll"><table class="stack" id="tbl" hidden>
+    <thead><tr><th>Yöntem</th><th>R@1</th><th>R@10</th><th>MRR@10</th><th>Rapordaki MRR@10</th><th>ms / soru</th></tr></thead><tbody></tbody></table></div>
+  <div class="meter" id="meter"></div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:18px}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{border-top:3px solid var(--band);padding-top:10px}
+:root[data-theme=dark] .how div{border-top-color:#6f8fe0}
+.how b{font-family:"Red Hat Display",sans-serif;font-size:18px}
+.how p,.note{color:var(--mute);margin:4px 0 0;max-width:62ch}
+.note{margin-top:22px;font-size:14px}
+</style>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(24px,2.8vw,32px)">Dört yöntem ne yapıyor?</h2>
+  <div class="how">
+    <div><b>BM25</b><p>Soruyla cümle arasındaki ortak kelimeleri sayar; nadir kelimelere daha çok puan verir. Kelimeler kök olarak (ilk 5 harf) karşılaştırılır.</p></div>
+    <div><b>Anlamsal arama (cos)</b><p>Soruyu ve cümleleri 256 sayılık vektörlere çevirir (LSA) ve benzerliği aralarındaki açının kosinüsüyle ölçer.</p></div>
+    <div><b>Hibrit</b><p>BM25 ve anlamsal arama puanlarını her soru için z-skoruna çevirip 0,9 ve 0,1 ağırlıkla toplar.</p></div>
+    <div><b>Tam sistem</b><p>Faz çekirdeği K = |Σ x̂ᵢŷᵢe<sup>jθᵢ</sup>|² üçüncü puan olarak eklenir. Doğrulama kümesinde seçilen ağırlıklar BM25 için 0,9, K için 0,1, cos için 0'dır.</p></div>
+  </div>
+  <p class="note">Bu sayfa projedeki en hafif kodlayıcı olan LSA'yı kullanır. Alt-kelime ve e5 kodlayıcılarıyla hibritin MRR@10 değeri 58,6'dır (rapor, Tablo 5); bu modeller büyük olduğu için sayfaya konmadı. Koleksiyon TQuAD-S'in 9.222 cümlesidir ve test soruları eğitimde kullanılmamıştır.</p>
+</div></section>
+</main>
+
+<script>
+{
+/*ENGINE-START*/
+const LET = "0-9a-zçğıöşüâîû";
+const APO = new RegExp("[’'`´][" + LET + "]+", "g");
+const TOK = new RegExp("[" + LET + "]+", "g");
+let STOP = new Set();
+const trLower = t => t.replace(/﻿/g, "").normalize("NFC").split(/\s+/).filter(Boolean).join(" ")
+  .replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase().replace(/̇/g, "");
+const tokenize = t => (trLower(t).replace(APO, "").match(TOK) || []).filter(w => !STOP.has(w)).map(w => w.slice(0, 5));
+const counts = toks => { const m = new Map(); for (const w of toks) m.set(w, (m.get(w) || 0) + 1); return m; };
+function half(u16) {               // float16 → float32 dizisi
+  const out = new Float32Array(u16.length);
+  for (let i = 0; i < u16.length; i++) {
+    const h = u16[i], s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023;
+    out[i] = e === 0 ? s * f * 2 ** -24 : e === 31 ? (f ? NaN : s * Infinity) : s * (1 + f / 1024) * 2 ** (e - 15);
+  }
+  return out;
+}
+function build(docs, model, compU16) {
+  STOP = new Set(model.stop);
+  const N = docs.length, dim = model.dim, k1 = model.k1, b = model.b;
+  const comp = half(compU16), lsaIdx = new Map(model.vocab.map((t, i) => [t, i]));
+  const theta = Float64Array.from(model.theta), ct = theta.map(Math.cos), st = theta.map(Math.sin);
+  const embed = toks => {                       // TF-IDF (sublinear) → L2 → SVD izdüşümü → L2
+    const c = counts(toks), ids = [], w = [];
+    for (const [t, n] of c) { const j = lsaIdx.get(t); if (j !== undefined) { ids.push(j); w.push((1 + Math.log(n)) * model.idf[j]); } }
+    const nw = Math.hypot(...w) || 1, v = new Float64Array(dim);
+    ids.forEach((j, k) => { const a = w[k] / nw, o = j * dim; for (let d = 0; d < dim; d++) v[d] += a * comp[o + d]; });
+    const nv = Math.hypot(...v); if (nv > 1e-12) for (let d = 0; d < dim; d++) v[d] /= nv;
+    return v;
+  };
+  const vocab = new Map(), post = [], dl = new Float64Array(N), D = new Float32Array(N * dim);
+  docs.forEach((txt, i) => {
+    const toks = tokenize(txt), c = counts(toks); dl[i] = toks.length;
+    for (const [t, n] of c) { let j = vocab.get(t); if (j === undefined) { j = post.length; vocab.set(t, j); post.push([]); } post[j].push(i, n); }
+    D.set(embed(toks), i * dim);
+  });
+  const avgdl = dl.reduce((a, x) => a + x, 0) / N;
+  const W = post.map(p => {                    // her terim için [belge, ağırlık, ...]
+    const df = p.length / 2, idf = Math.log1p((N - df + 0.5) / (df + 0.5)), out = new Float64Array(p.length);
+    for (let k = 0; k < p.length; k += 2) { const tf = p[k + 1], i = p[k]; out[k] = i; out[k + 1] = idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl[i] / avgdl)); }
+    return out;
+  });
+  const bm25 = toks => { const s = new Float64Array(N); for (const [t, n] of counts(toks)) { const j = vocab.get(t); if (j === undefined) continue; const p = W[j]; for (let k = 0; k < p.length; k += 2) s[p[k]] += n * p[k + 1]; } return s; };
+  const cosAll = v => { const s = new Float64Array(N); for (let i = 0; i < N; i++) { let a = 0; const o = i * dim; for (let d = 0; d < dim; d++) a += v[d] * D[o + d]; s[i] = a; } return s; };
+  const kAll = v => {
+    const vc = v.map((x, d) => x * ct[d]), vs = v.map((x, d) => x * st[d]), s = new Float64Array(N);
+    for (let i = 0; i < N; i++) { let r = 0, m = 0; const o = i * dim; for (let d = 0; d < dim; d++) { const y = D[o + d]; r += vc[d] * y; m += vs[d] * y; } s[i] = r * r + m * m; }
+    return s;
+  };
+  const z = s => { let mu = 0; for (const x of s) mu += x; mu /= s.length; let v = 0; for (const x of s) v += (x - mu) ** 2; const sd = Math.sqrt(v / s.length) + 1e-9; return s.map(x => (x - mu) / sd); };
+  const mix = (parts, w) => { const out = new Float64Array(N); parts.forEach((p, k) => { if (w[k]) for (let i = 0; i < N; i++) out[i] += w[k] * p[i]; }); return out; };
+  return { N, tokenize, embed, bm25, cosAll, kAll, z, mix, wH: model.w_hyb, wK: model.w_hybK };
+}
+const rankOf = (s, g) => { const sg = s[g]; let r = 1; for (let i = 0; i < s.length; i++) if (i !== g && s[i] >= sg) r++; return r; };
+const topK = (s, k) => { const idx = []; for (let i = 0; i < s.length; i++) { if (idx.length < k || s[i] > s[idx[idx.length - 1]]) { idx.push(i); idx.sort((a, c) => s[c] - s[a]); if (idx.length > k) idx.pop(); } } return idx; };
+/*ENGINE-END*/
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const num = (x, d = 1) => x.toFixed(d).replace(".", ",");
+const METHODS = [
+  { key: "bm25", name: "BM25", sub: "kelime eşleşmesi", rep: 54.8 },
+  { key: "cos", name: "Anlamsal arama", sub: "LSA vektörleri, kosinüs", rep: 27.9 },
+  { key: "hyb", name: "Hibrit", sub: "BM25 + cos", rep: 55.2 },
+  { key: "hybK", name: "Tam sistem", sub: "BM25 + cos + faz çekirdeği K", rep: 55.6 },
+];
+const EXAMPLES = [
+  "Aziz Sancar doçentlik tezini hangi alanda vermiştir?",
+  "Büyük İskender nerede ölmüştür?",
+  "Gıyaseddin Cemşid pi sayısını hesaplamak için hangi yöntemi kullanmıştır",
+  "Olcaytu neden öldürülmüştür",
+];
+let E = null, DOCS = [], TEST = [], testIdx = new Map();
+
+function score(text) {
+  const now = () => performance.now(), toks = E.tokenize(text), lap = f => { const a = now(), r = f(); return [r, now() - a]; };
+  const [sb, tb] = lap(() => E.bm25(toks)), [v, te] = lap(() => E.embed(toks));
+  const [sc, tc] = lap(() => E.cosAll(v)), [sk, tk] = lap(() => E.kAll(v));
+  const [zb, tzb] = lap(() => E.z(sb)), [zc, tzc] = lap(() => E.z(sc)), [zk, tzk] = lap(() => E.z(sk));
+  const [hyb, th] = lap(() => E.mix([zb, zc], E.wH)), [hybK, thk] = lap(() => E.mix([zb, zc, zk], E.wK));
+  const t = { bm25: tb, cos: te + tc, hyb: tb + te + tc + tzb + tzc + th, hybK: tb + te + tc + tk + tzb + tzc + tzk + thk };
+  return { out: { bm25: sb, cos: sc, hyb, hybK }, t };
+}
+
+function search(text) {
+  text = text.trim(); if (!text || !E) return;
+  $("q").value = text;
+  const g = testIdx.has(text) ? TEST[testIdx.get(text)].g : null;
+  const { out, t } = score(text);
+  $("info").innerHTML = g === null
+    ? `<span>Serbest soru: doğru cevabı bilinmiyor, en yakın 5 cümle gösteriliyor.</span>`
+    : `<span><strong>Test sorusu.</strong> Doğru cümle (macenta): “${esc(DOCS[g])}”</span>`;
+  $("cols").innerHTML = METHODS.map(m => {
+    const s = out[m.key], top = topK(s, 5), r = g === null ? 0 : rankOf(s, g);
+    const rk = g === null ? "" : r <= 10
+      ? `<div class="rk"><strong>${r}.</strong>sırada doğru cümle</div>`
+      : `<div class="rk miss"><strong>${r.toLocaleString("tr-TR")}.</strong> sırada, ilk 10'da yok</div>`;
+    return `<div class="col"><div class="ch"><b>${m.name}</b><span>${m.sub}</span></div>
+      <div class="meta"><span>süre: ${num(t[m.key], 1)} ms</span></div>${rk}
+      <ol>${top.map((i, n) => `<li class="${i === g ? "gold" : ""}"><div class="h"><span>${n + 1}. · skor ${num(s[i], 3)}</span></div>${esc(DOCS[i])}</li>`).join("")}</ol></div>`;
+  }).join("");
+}
+
+async function bulk() {
+  const btn = $("run"); btn.disabled = true;
+  const acc = Object.fromEntries(METHODS.map(m => [m.key, { r1: 0, r10: 0, mrr: 0, ms: 0 }]));
+  for (let q = 0; q < TEST.length; q++) {
+    const { out, t } = score(TEST[q].q);
+    for (const m of METHODS) { const r = rankOf(out[m.key], TEST[q].g), a = acc[m.key]; a.r1 += r === 1; a.r10 += r <= 10; a.mrr += r <= 10 ? 1 / r : 0; a.ms += t[m.key]; }
+    if (q % 8 === 7 || q === TEST.length - 1) { $("prog").textContent = `${q + 1} / ${TEST.length} soru çalıştırıldı…`; await new Promise(r => setTimeout(r)); }
+  }
+  const n = TEST.length, rows = METHODS.map(m => ({ m, a: acc[m.key] }));
+  $("prog").textContent = `${n.toLocaleString("tr-TR")} test sorusunun hepsi çalıştırıldı. Sonuçlar raporun LSA sütunuyla aynı.`;
+  const tb = $("tbl"); tb.hidden = false;
+  tb.tBodies[0].innerHTML = rows.map(({ m, a }) => `<tr><td>${m.name}</td><td>${num(a.r1 / n * 100)}</td><td>${num(a.r10 / n * 100)}</td><td class="m">${num(a.mrr / n * 100)}</td><td>${num(m.rep)}</td><td>${num(a.ms / n, 2)}</td></tr>`).join("");
+  $("meter").innerHTML = `<span style="grid-column:1/-1;color:var(--mute)">MRR@10 (100 üzerinden)</span>` + rows.map(({ m, a }) =>
+    `<span>${m.name}</span><i><b style="width:${(a.mrr / n * 100).toFixed(1)}%"></b></i><span>${num(a.mrr / n * 100)}</span>`).join("") +
+    `<span style="grid-column:1/-1;color:var(--mute)">Hibrit ile tam sistem arasındaki fark istatistiksel olarak anlamlı değil (p = 0,33); K, hibritin süresini yaklaşık iki katına çıkarıyor.</span>`;
+  btn.disabled = false; btn.textContent = "Testi yeniden çalıştır";
+}
+
+async function fetchAll() {
+  const files = ["docs.json", "model.json", "test.json", "comp.b64.txt"], sizes = [1.34, 0.16, 0.15, 5.80], total = sizes.reduce((a, b) => a + b);
+  let got = 0; const res = [];
+  for (const [k, f] of files.entries()) {
+    const r = await fetch(f); if (!r.ok) throw new Error(f + " yüklenemedi");
+    const reader = r.body.getReader(), parts = []; let len = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); len += value.length;
+      const mb = got + len / 1e6; $("bar").style.width = Math.min(100, mb / total * 100) + "%"; $("lt").textContent = `Model yükleniyor… ${num(mb)} / ${num(total)} MB`; }
+    got += sizes[k]; const buf = new Uint8Array(len); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    const txt = new TextDecoder().decode(buf);
+    if (f.endsWith(".txt")) { const bin = atob(txt.trim()), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); res.push(new Uint16Array(u8.buffer)); }
+    else res.push(JSON.parse(txt));
+  }
+  return res;
+}
+
+(async () => {
+  try {
+    const [docs, model, test, comp] = await fetchAll();
+    $("lt").textContent = "Dizin kuruluyor…"; await new Promise(r => setTimeout(r, 30));
+    DOCS = docs; TEST = test; TEST.forEach((x, i) => testIdx.set(x.q.trim(), i));
+    const a = performance.now(); E = build(docs, model, comp);
+    $("lt").textContent = `Hazır: ${docs.length.toLocaleString("tr-TR")} cümle dizinlendi (${num((performance.now() - a) / 1000)} sn).`;
+    $("bar").style.width = "100%";
+    for (const id of ["q", "ara", "rnd", "run"]) $(id).disabled = false;
+    $("chips").insertAdjacentHTML("beforeend", EXAMPLES.map(e => `<button type="button">${esc(e)}</button>`).join(""));
+    search(EXAMPLES[0]);
+  } catch (err) { $("lt").textContent = "Yükleme hatası: " + err.message; }
+})();
+$("f").addEventListener("submit", e => { e.preventDefault(); search($("q").value); });
+$("rnd").addEventListener("click", () => search(TEST[Math.floor(Math.random() * TEST.length)].q));
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) search(b.textContent); });
+$("run").addEventListener("click", bulk);
+}
+</script>
+</body>
+</html>

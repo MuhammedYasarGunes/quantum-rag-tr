@@ -1,0 +1,37 @@
+target,metric,a,b,description,delta,ci_low,ci_high,p,p_holm
+tquad-s/test,MRR@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",5.990,4.834,7.151,0.00010,0.00090
+tquad-s/test,MRR@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.019,-0.159,0.192,0.84752,1.00000
+tquad-s/test,MRR@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",-0.044,-0.166,0.083,0.48525,1.00000
+tquad-s/test,MRR@10,hyb_phase,hyb_wcos,"Faz çekirdeği − ağırlıklı cos",-0.279,-0.553,-0.014,0.04100,0.24598
+tquad-s/test,MRR@10,dense_phase,dense_cos,"Tek başına K − cos",-0.010,-0.135,0.112,0.87441,1.00000
+tquad-s/test,MRR@10,hyb_multiphase,hyb_phase,"Çok başlı K − temel K",0.039,-0.070,0.146,0.47885,1.00000
+tquad-s/test,MRR@10,hyb_qphase,hyb_phase,"Sorguya bağlı K − temel K",0.177,0.055,0.302,0.00360,0.02520
+tquad-s/test,MRR@10,hyb_signed,hyb_phase,"İşaretli K − temel K",0.044,-0.083,0.166,0.48525,1.00000
+tquad-s/test,MRR@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",3.811,2.768,4.847,0.00010,0.00090
+tquad-s/test,R@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",4.180,2.677,5.703,0.00010,0.00090
+tquad-s/test,R@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.165,-0.000,0.391,0.19378,1.00000
+tquad-s/test,R@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",-0.082,-0.185,0.000,0.25607,1.00000
+tquad-s/test,R@10,hyb_phase,hyb_wcos,"Faz çekirdeği − ağırlıklı cos",0.144,-0.165,0.453,0.42666,1.00000
+tquad-s/test,R@10,dense_phase,dense_cos,"Tek başına K − cos",0.124,-0.165,0.432,0.50595,1.00000
+tquad-s/test,R@10,hyb_multiphase,hyb_phase,"Çok başlı K − temel K",0.021,-0.041,0.082,1.00000,1.00000
+tquad-s/test,R@10,hyb_qphase,hyb_phase,"Sorguya bağlı K − temel K",0.144,-0.000,0.309,0.11269,0.78882
+tquad-s/test,R@10,hyb_signed,hyb_phase,"İşaretli K − temel K",0.082,0.000,0.185,0.25607,1.00000
+tquad-s/test,R@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",5.621,4.385,6.856,0.00010,0.00090
+xquad-r/test,MRR@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",1.908,0.827,2.999,0.00080,0.00640
+xquad-r/test,MRR@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.141,0.030,0.277,0.01710,0.11969
+xquad-r/test,MRR@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",0.005,-0.103,0.112,0.92931,1.00000
+xquad-r/test,MRR@10,hyb_phase,hyb_wcos,"Faz çekirdeği − ağırlıklı cos",0.183,0.028,0.364,0.03130,0.18778
+xquad-r/test,MRR@10,dense_phase,dense_cos,"Tek başına K − cos",-0.038,-0.220,0.137,0.67243,1.00000
+xquad-r/test,MRR@10,hyb_multiphase,hyb_phase,"Çok başlı K − temel K",0.056,-0.022,0.153,0.24778,1.00000
+xquad-r/test,MRR@10,hyb_qphase,hyb_phase,"Sorguya bağlı K − temel K",0.009,-0.078,0.108,0.86101,1.00000
+xquad-r/test,MRR@10,hyb_signed,hyb_phase,"İşaretli K − temel K",-0.005,-0.112,0.103,0.92931,1.00000
+xquad-r/test,MRR@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",5.452,4.381,6.565,0.00010,0.00090
+xquad-r/test,R@10,hyb_phase,dense_cos,"Tam sistem − yalnız anlamsal arama",0.253,-0.732,1.211,0.67833,1.00000
+xquad-r/test,R@10,hyb_phase,hyb_cos,"Faz çekirdeğinin hibrite katkısı",0.084,0.000,0.225,0.48935,1.00000
+xquad-r/test,R@10,hyb_phase,hyb_phase0,"Öğrenilen fazların katkısı (K − cos²)",-0.084,-0.225,0.000,0.48935,1.00000
+xquad-r/test,R@10,hyb_phase,hyb_wcos,"Faz çekirdeği − ağırlıklı cos",-0.000,-0.169,0.169,1.00000,1.00000
+xquad-r/test,R@10,dense_phase,dense_cos,"Tek başına K − cos",0.084,-0.056,0.253,0.50025,1.00000
+xquad-r/test,R@10,hyb_multiphase,hyb_phase,"Çok başlı K − temel K",0.000,-0.084,0.084,1.00000,1.00000
+xquad-r/test,R@10,hyb_qphase,hyb_phase,"Sorguya bağlı K − temel K",0.084,0.000,0.225,0.48935,1.00000
+xquad-r/test,R@10,hyb_signed,hyb_phase,"İşaretli K − temel K",0.084,0.000,0.225,0.48935,1.00000
+xquad-r/test,R@10,hyb_cos,bm25,"Anlamsal aramanın BM25'e katkısı",4.392,3.294,5.659,0.00010,0.00090
